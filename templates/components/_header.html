@@ -1,0 +1,37 @@
+<!-- Navbar (eng tepada) -->
+<nav class="navbar">
+    <ul>
+        <li><a href="{% url 'home' %}" class="active">Asosiy</a></li>
+        <li><a href="about.html">Biz haqimizda</a></li>
+        {% if not request.user.is_authenticated %}
+        <li><a href="{% url 'login' %}">Kirish</a></li>
+        <li><a href="{% url 'register' %}">Ro'yxatdan o'tish</a></li>
+        {% else %}
+        <li><a href="{% url 'logout' %}">Chiqish</a></li>
+        {% endif %}
+
+        {% if request.user.is_authenticated %}
+        <li><a href="{% url 'profile' request.user.username %}">Profil</a></li>
+        {% endif %}
+
+        {% if perms.news.add_news %}
+        <li><a href="{% url 'add_news' %}">Yangilik qo'shish</a></li>
+        {% endif %}
+        <li><a href="admin-message.html">Admin xabari</a></li>
+    </ul>
+</nav>
+
+<!-- Header rasmi -->
+<div class="header-image"></div>
+
+<!-- Kategoriyalar menyusi header rasmi ostida -->
+<div class="category-menu">
+    {% for category in categories %}
+    <a href="{% url 'news_by_category' category.pk %}">{{ category.name }}</a>
+    {% endfor %}
+</div>
+
+<header class="header-content">
+    <div class="logo">Yangiliklar</div>
+    <button class="nav-toggle" aria-label="Menyu ochish">&#9776;</button>
+</header>
